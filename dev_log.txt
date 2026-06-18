@@ -1,0 +1,42 @@
+
+> html5-gaming-portal@1.0.0 dev
+> next dev
+
+   ▲ Next.js 15.5.19
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.10.2:3000
+
+ ✓ Starting...
+ ✓ Ready in 3.3s
+ ○ Compiling / ...
+ ✓ Compiled / in 3.8s (620 modules)
+ GET / 200 in 5483ms
+ ✓ Compiled in 1881ms (241 modules)
+ ✓ Compiled in 882ms (620 modules)
+ ✓ Compiled in 219ms (241 modules)
+ ✓ Compiled in 265ms (620 modules)
+ ✓ Compiled in 175ms (241 modules)
+ ✓ Compiled in 221ms (606 modules)
+ ✓ Compiled in 136ms (241 modules)
+ ✓ Compiled in 220ms (241 modules)
+ ✓ Compiled in 150ms (606 modules)
+ ✓ Compiled in 337ms (241 modules)
+ ✓ Compiled in 241ms (241 modules)
+ ✓ Compiled in 288ms (241 modules)
+ ✓ Compiled in 295ms (241 modules)
+ ✓ Compiled in 167ms (241 modules)
+ ✓ Compiled in 205ms (241 modules)
+ ✓ Compiled in 159ms (241 modules)
+ ✓ Compiled in 314ms (241 modules)
+ GET / 200 in 1466ms
+ ○ Compiling /games/[slug] ...
+ ✓ Compiled /games/[slug] in 1432ms (618 modules)
+ GET /games/Stealth-Master-3d 200 in 3648ms
+ GET /games/Stealth-Master-3d 200 in 443ms
+ GET /games/Moto-Attack-Bike-Racing 200 in 444ms
+ ○ Compiling /categories ...
+ ✓ Compiled /categories in 1119ms (620 modules)
+ GET /categories 200 in 1728ms
+ ✓ Compiled in 273ms (241 modules)
+ GET /categories 200 in 214ms
+ GET / 200 in 307ms

@@ -1,0 +1,33 @@
+{
+  "adsTxt": "",
+  "headScripts": "",
+  "bodyScripts": "",
+  "footerScripts": "",
+  "placements": {
+    "belowHeader": {
+      "enabled": false,
+      "code": "",
+      "paragraphTargets": ""
+    },
+    "beforeContent": {
+      "enabled": false,
+      "code": "",
+      "paragraphTargets": ""
+    },
+    "afterParagraph": {
+      "enabled": false,
+      "code": "",
+      "paragraphTargets": "3"
+    },
+    "sidebar": {
+      "enabled": false,
+      "code": "advertisement",
+      "paragraphTargets": ""
+    },
+    "beforeFooter": {
+      "enabled": false,
+      "code": "",
+      "paragraphTargets": ""
+    }
+  }
+}

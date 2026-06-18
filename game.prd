@@ -1,0 +1,524 @@
+# Product Requirements Document (PRD)
+
+## Project Title
+
+HTML5 Gaming Portal Platform
+
+---
+
+# 1. Overview
+
+Build a production-ready gaming portal that aggregates and displays HTML5 games from the H5Games4U Game Feed.
+
+The platform should provide a professional gaming experience, support future monetization, be optimized for search engines, and be suitable for publisher review and approval.
+
+The system should be designed with scalability in mind and prepared for future synchronization with Supabase.
+
+---
+
+# 2. Business Goals
+
+### Primary Goals
+
+* Create a legitimate and trustworthy gaming portal
+* Pass publisher review and approval requirements
+* Display games from H5Games4U feed
+* Enable future monetization
+* Build a scalable foundation for long-term growth
+
+### Secondary Goals
+
+* SEO optimization
+* Fast page loading
+* Mobile-first user experience
+* Future support for thousands of games
+
+---
+
+# 3. Technology Stack
+
+Frontend:
+
+* Next.js 15 (App Router)
+* TypeScript
+* Tailwind CSS
+
+Backend:
+
+* Next.js Server Components
+* Server-side data fetching
+
+Database:
+
+* Supabase (future implementation)
+
+Deployment:
+
+* Vercel
+
+Version Control:
+
+* GitHub
+
+---
+
+# 4. Target Users
+
+### Primary Users
+
+Players looking for free browser-based games.
+
+### User Characteristics
+
+* Mobile users
+* Desktop users
+* Casual gamers
+* No account required
+
+---
+
+# 5. Functional Requirements
+
+## FR-01 Homepage
+
+Create a professional homepage containing:
+
+### Hero Section
+
+* Main heading
+* Supporting description
+* Call-to-action button
+
+### Featured Games
+
+Display selected games from feed.
+
+### Latest Games
+
+Display newest available games.
+
+### Popular Categories
+
+Display game categories.
+
+### Benefits Section
+
+Explain platform advantages:
+
+* Instant play
+* No downloads
+* Free access
+* Mobile friendly
+
+### SEO Content Section
+
+Include indexable content for search engines.
+
+### Footer
+
+Include navigation and legal links.
+
+---
+
+## FR-02 Navigation
+
+Create responsive navigation.
+
+Menu Items:
+
+* Home
+* Games
+* Categories
+* About
+* Contact
+
+Requirements:
+
+* Sticky navbar
+* Mobile menu
+* Responsive design
+
+---
+
+## FR-03 Games Feed Integration
+
+Use H5Games4U feed:
+
+https://www.h5games4u.com/api/gamesFeed?number=60&order=Hot&page=1&cid=777595378200
+
+Requirements:
+
+* Server-side fetching
+* Type-safe implementation
+* Error handling
+* Empty states
+* Loading states
+* Revalidation caching
+
+---
+
+## FR-04 Game Listing Page
+
+Route:
+
+/games
+
+Requirements:
+
+Display games as cards.
+
+Each card must contain:
+
+* Thumbnail
+* Title
+* Category
+* Play button
+
+Features:
+
+* Search
+* Pagination
+* Responsive grid
+* Loading skeletons
+
+---
+
+## FR-05 Game Detail Page
+
+Route:
+
+/games/[slug]
+
+Display:
+
+* Game title
+* Thumbnail
+* Description
+* Tags
+* Related games
+* Breadcrumb navigation
+
+Requirements:
+
+Play button should redirect to the original H5Games4U game URL.
+
+Do not embed games in this version.
+
+---
+
+## FR-06 Categories
+
+Routes:
+
+/categories
+
+/categories/[slug]
+
+Requirements:
+
+* Generate categories from game tags
+* Display category game listings
+* SEO-friendly URLs
+
+---
+
+## FR-07 About Page
+
+Route:
+
+/about
+
+Provide professional information about the platform.
+
+Content should explain:
+
+* Browser gaming
+* Instant play
+* Accessibility
+* Platform mission
+
+No placeholder content.
+
+---
+
+## FR-08 Contact Page
+
+Route:
+
+/contact
+
+Requirements:
+
+* Contact information
+* Contact form UI
+
+No backend integration required.
+
+---
+
+## FR-09 Privacy Policy
+
+Route:
+
+/privacy-policy
+
+Include:
+
+* Cookies
+* Analytics
+* Advertising
+* Third-party content
+* Data collection
+
+Use production-ready content.
+
+---
+
+## FR-10 Terms of Service
+
+Route:
+
+/terms-of-service
+
+Provide standard website terms.
+
+---
+
+## FR-11 Disclaimer
+
+Route:
+
+/disclaimer
+
+Explain:
+
+* Games belong to respective owners
+* Content provided as-is
+* No warranties
+
+---
+
+## FR-12 DMCA Policy
+
+Route:
+
+/dmca
+
+Provide:
+
+* Copyright notice
+* Removal request process
+* Contact information
+
+---
+
+# 6. SEO Requirements
+
+## Metadata
+
+Implement:
+
+* Title tags
+* Meta descriptions
+* Open Graph
+* Twitter Cards
+* Canonical URLs
+
+---
+
+## Sitemap
+
+Generate dynamic sitemap.
+
+Include:
+
+* Homepage
+* Categories
+* Game pages
+
+---
+
+## Robots
+
+Create robots.txt
+
+Allow:
+
+* Homepage
+* Categories
+* Game pages
+
+Disallow:
+
+* Internal API routes
+
+---
+
+## Structured Data
+
+Implement JSON-LD:
+
+* WebSite
+* Organization
+* BreadcrumbList
+* VideoGame (where applicable)
+
+---
+
+# 7. UI Requirements
+
+Design Principles:
+
+* Modern
+* Clean
+* Trustworthy
+* Professional
+* Gaming-focused
+* Fast
+
+Requirements:
+
+* Mobile-first
+* Accessible
+* Responsive
+* Light mode default
+
+Avoid:
+
+* Lorem ipsum
+* Placeholder text
+* Incomplete sections
+
+---
+
+# 8. Performance Requirements
+
+Target:
+
+* Lighthouse Score 90+
+* Optimized images
+* Fast page loads
+* Server-side rendering
+
+Requirements:
+
+* Use next/image
+* Lazy loading
+* Caching strategy
+
+---
+
+# 9. Ad Readiness
+
+Prepare reusable ad components.
+
+Components:
+
+* HeaderAd
+* SidebarAd
+* InContentAd
+
+Requirements:
+
+* Placeholder implementation only
+* No actual ad network integration
+
+---
+
+# 10. Analytics Readiness
+
+Prepare architecture for:
+
+* Google Analytics
+* Google Search Console
+* Microsoft Clarity
+
+Do not install tracking scripts.
+
+---
+
+# 11. Supabase Preparation
+
+Create:
+
+* Supabase client configuration
+* Environment variable setup
+
+Provide recommended schema.
+
+### games table
+
+Fields:
+
+* id
+* name
+* slug
+* thumbnail
+* description
+* category
+* tags
+* game_url
+* created_at
+
+### categories table
+
+Fields:
+
+* id
+* name
+* slug
+* created_at
+
+Do not implement synchronization yet.
+
+---
+
+# 12. Folder Structure
+
+Use clean architecture.
+
+src/
+├── app/
+├── components/
+├── services/
+├── lib/
+├── types/
+├── hooks/
+
+Keep components reusable.
+
+---
+
+# 13. Publisher Approval Readiness
+
+The website must appear production-ready.
+
+Requirements:
+
+* Professional homepage
+* Working navigation
+* Legal pages
+* Contact page
+* About page
+* Responsive layout
+* No placeholder content
+* No broken links
+
+The site should be suitable for third-party publisher review.
+
+---
+
+# 14. Deliverables
+
+Generate:
+
+1. Complete folder structure
+2. Full source code
+3. Environment variables template
+4. Supabase schema recommendations
+5. Setup instructions
+6. Local development guide
+7. GitHub workflow recommendations
+8. Vercel deployment instructions
+
+All code must be production-ready and follow modern Next.js best practices.

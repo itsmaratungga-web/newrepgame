@@ -1,0 +1,14 @@
+
+> html5-gaming-portal@1.0.0 dev
+> next dev
+
+   ▲ Next.js 15.5.19
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.10.2:3000
+
+ ✓ Starting...
+ ✓ Ready in 3.2s
+ ○ Compiling /categories ...
+ ✓ Compiled /categories in 4.9s (613 modules)
+ ✓ Compiled in 2.1s (241 modules)
+ GET /categories 200 in 7681ms
