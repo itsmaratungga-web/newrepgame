@@ -2,9 +2,8 @@ import { getPosts } from "@/lib/admin/storage";
 import { getAdsConfig } from "@/lib/admin/storage";
 import Link from "next/link";
 
-export default function AdminDashboard() {
-  const posts = getPosts();
-  const ads = getAdsConfig();
+export default async function AdminDashboard() {
+  const [posts, ads] = await Promise.all([getPosts(), getAdsConfig()]);
   const publishedCount = posts.filter((p) => p.published).length;
   const placements = ads.placements || {};
   const activePlacements = Object.values(placements).filter((p: any) => p.enabled).length;

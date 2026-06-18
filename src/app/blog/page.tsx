@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: "GamePortal blog - news, updates, and articles about browser gaming.",
 };
 
-export default function BlogPage() {
-  const posts = getPublishedPosts();
+export default async function BlogPage() {
+  const posts = await getPublishedPosts();
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

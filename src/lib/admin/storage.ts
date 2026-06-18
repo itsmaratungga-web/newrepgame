@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { Redis } from "@upstash/redis";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
@@ -34,6 +35,18 @@ function readJsonObj(filename: string, fallback: any): any {
   }
 }
 
+let redis: Redis | null = null;
+const KV_URL = process.env.KV_REST_API_URL || process.env.KV_URL || "";
+const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.KV_TOKEN || "";
+const USE_KV = !!(KV_URL && KV_TOKEN);
+
+function getRedis(): Redis {
+  if (!redis) {
+    redis = new Redis({ url: KV_URL, token: KV_TOKEN });
+  }
+  return redis;
+}
+
 // --- Blog ---
 
 export interface BlogPost {
@@ -49,44 +62,68 @@ export interface BlogPost {
   updatedAt: string;
 }
 
-export function getPosts(): BlogPost[] {
+export async function getPosts(): Promise<BlogPost[]> {
+  if (USE_KV) {
+    const data = await getRedis().get<BlogPost[]>("posts");
+    return data || [];
+  }
   return readJson("posts.json");
 }
 
-export function getPost(id: string): BlogPost | undefined {
-  return getPosts().find((p) => p.id === id);
+export async function getPost(id: string): Promise<BlogPost | undefined> {
+  const posts = await getPosts();
+  return posts.find((p) => p.id === id);
 }
 
-export function getPublishedPosts(): BlogPost[] {
+export async function getPublishedPosts(): Promise<BlogPost[]> {
+  const posts = await getPosts();
   const now = new Date().toISOString();
-  return getPosts().filter((p) => {
+  return posts.filter((p) => {
     if (!p.published) return false;
     if (!p.scheduledAt) return true;
     return p.scheduledAt <= now;
   });
 }
 
-export function getPostBySlug(slug: string): BlogPost | undefined {
-  return getPublishedPosts().find((p) => p.slug === slug);
+export async function getPostBySlug(slug: string): Promise<BlogPost | undefined> {
+  const posts = await getPublishedPosts();
+  return posts.find((p) => p.slug === slug);
 }
 
-export function createPost(
+export async function createPost(
   data: Omit<BlogPost, "id" | "createdAt" | "updatedAt">
-): BlogPost {
-  const posts = getPosts();
+): Promise<BlogPost> {
   const post: BlogPost = {
     ...data,
     id: Date.now().toString(36),
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
+
+  if (USE_KV) {
+    const posts = await getPosts();
+    posts.push(post);
+    await getRedis().set("posts", JSON.stringify(posts));
+    return post;
+  }
+
+  const posts = await getPosts();
   posts.push(post);
   writeJson("posts.json", posts);
   return post;
 }
 
-export function updatePost(id: string, data: Partial<BlogPost>): BlogPost | null {
-  const posts = getPosts();
+export async function updatePost(id: string, data: Partial<BlogPost>): Promise<BlogPost | null> {
+  if (USE_KV) {
+    const posts = await getPosts();
+    const idx = posts.findIndex((p) => p.id === id);
+    if (idx === -1) return null;
+    posts[idx] = { ...posts[idx], ...data, updatedAt: new Date().toISOString() };
+    await getRedis().set("posts", JSON.stringify(posts));
+    return posts[idx];
+  }
+
+  const posts = await getPosts();
   const idx = posts.findIndex((p) => p.id === id);
   if (idx === -1) return null;
   posts[idx] = { ...posts[idx], ...data, updatedAt: new Date().toISOString() };
@@ -94,8 +131,16 @@ export function updatePost(id: string, data: Partial<BlogPost>): BlogPost | null
   return posts[idx];
 }
 
-export function deletePost(id: string): boolean {
-  const posts = getPosts();
+export async function deletePost(id: string): Promise<boolean> {
+  if (USE_KV) {
+    const posts = await getPosts();
+    const filtered = posts.filter((p) => p.id !== id);
+    if (filtered.length === posts.length) return false;
+    await getRedis().set("posts", JSON.stringify(filtered));
+    return true;
+  }
+
+  const posts = await getPosts();
   const filtered = posts.filter((p) => p.id !== id);
   if (filtered.length === posts.length) return false;
   writeJson("posts.json", filtered);
@@ -146,17 +191,29 @@ const defaultAds: AdConfig = {
   },
 };
 
-export function getAdsConfig(): AdConfig {
+export async function getAdsConfig(): Promise<AdConfig> {
+  if (USE_KV) {
+    const data = await getRedis().get<AdConfig>("ads");
+    return { ...defaultAds, ...data };
+  }
   return readJsonObj("ads.json", defaultAds);
 }
 
-export function saveAdsConfig(data: Partial<AdConfig>): AdConfig {
-  const current = getAdsConfig();
+export async function saveAdsConfig(data: Partial<AdConfig>): Promise<AdConfig> {
+  if (USE_KV) {
+    const current = await getAdsConfig();
+    const merged = { ...current, ...data };
+    await getRedis().set("ads", JSON.stringify(merged));
+    return merged;
+  }
+
+  const current = await getAdsConfig();
   const merged = { ...current, ...data };
   writeJson("ads.json", merged);
   return merged;
 }
 
-export function getAdsTxtContent(): string {
-  return getAdsConfig().adsTxt || "";
+export async function getAdsTxtContent(): Promise<string> {
+  const cfg = await getAdsConfig();
+  return cfg.adsTxt || "";
 }

@@ -6,7 +6,7 @@ export async function GET() {
   if (!(await getSession())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  return NextResponse.json(getAdsConfig());
+  return NextResponse.json(await getAdsConfig());
 }
 
 export async function PUT(request: Request) {
@@ -14,6 +14,6 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const body = await request.json();
-  const config = saveAdsConfig(body);
+  const config = await saveAdsConfig(body);
   return NextResponse.json(config);
 }

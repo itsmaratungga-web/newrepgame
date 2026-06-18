@@ -4,8 +4,8 @@ interface AdInjectorProps {
   position: "head" | "bodyTop" | "footer" | "belowHeader" | "beforeContent" | "sidebar" | "beforeFooter";
 }
 
-export default function AdInjector({ position }: AdInjectorProps) {
-  const ads = getAdsConfig();
+export default async function AdInjector({ position }: AdInjectorProps) {
+  const ads = await getAdsConfig();
 
   if (position === "head") {
     if (ads.headScripts) {

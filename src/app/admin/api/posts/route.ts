@@ -6,7 +6,7 @@ export async function GET() {
   if (!(await getSession())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  return NextResponse.json(getPosts());
+  return NextResponse.json(await getPosts());
 }
 
 export async function POST(request: Request) {
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const body = await request.json();
   const slug = generateSlug(body.title);
 
-  const post = createPost({
+  const post = await createPost({
     title: body.title,
     slug,
     content: body.content,

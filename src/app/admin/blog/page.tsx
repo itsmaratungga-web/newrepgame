@@ -2,8 +2,8 @@ import Link from "next/link";
 import { getPosts } from "@/lib/admin/storage";
 import DeleteButton from "./DeleteButton";
 
-export default function AdminBlogPage() {
-  const posts = getPosts();
+export default async function AdminBlogPage() {
+  const posts = await getPosts();
 
   return (
     <div>

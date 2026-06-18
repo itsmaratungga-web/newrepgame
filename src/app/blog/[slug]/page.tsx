@@ -13,7 +13,7 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) return { title: "Post Not Found" };
   return {
     title: post.title,
@@ -21,8 +21,8 @@ export async function generateMetadata({
   };
 }
 
-function renderContentWithAds(content: string) {
-  const ads = getAdsConfig();
+async function renderContentWithAds(content: string) {
+  const ads = await getAdsConfig();
   const placement = ads.placements.afterParagraph;
   if (!placement.enabled || !placement.code) {
     return <div className="mt-8 prose prose-gray max-w-none" dangerouslySetInnerHTML={{ __html: content }} />;
@@ -72,7 +72,7 @@ return <div className="mt-8 prose prose-gray max-w-none text-justify" dangerousl
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
 
   if (!post) notFound();
 
